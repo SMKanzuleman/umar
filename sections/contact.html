@@ -1,0 +1,120 @@
+<section id="contact" class="content-section contact-section" aria-labelledby="contact-heading">
+  <div class="contact-layout">
+    <div class="contact-centered-head" data-reveal>
+      <h2 id="contact-heading" class="contact-info-title">Let&rsquo;s build something.</h2>
+      <p class="contact-info-desc">
+        Open to junior full-stack, backend, and internship opportunities. Send a message below or reach out directly.
+      </p>
+    </div>
+
+    <div data-reveal style="--delay: 80ms;">
+      <div class="contact-form-card">
+        <form id="contact-form" class="contact-form" novalidate>
+          <!-- Web3Forms spam honeypot -->
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="form-row-2">
+            <div class="form-field" id="field-name">
+              <label for="contact-name" class="form-label">Name<span class="form-req">*</span></label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                class="form-input"
+                placeholder="Ali Khan"
+                autocomplete="name"
+                aria-describedby="err-name"
+                required
+              />
+              <span id="err-name" class="form-error" role="alert">Please enter your name.</span>
+            </div>
+
+            <div class="form-field" id="field-email">
+              <label for="contact-email" class="form-label">Email<span class="form-req">*</span></label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                class="form-input"
+                placeholder="you@company.com"
+                autocomplete="email"
+                aria-describedby="err-email"
+                required
+              />
+              <span id="err-email" class="form-error" role="alert">Please enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="form-field" id="field-subject">
+            <label for="contact-subject" class="form-label">Subject<span class="form-req">*</span></label>
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              class="form-input"
+              placeholder="Junior Developer Opportunity"
+              aria-describedby="err-subject"
+              required
+            />
+            <span id="err-subject" class="form-error" role="alert">Please add a short subject.</span>
+          </div>
+
+          <div class="form-field" id="field-message">
+            <div class="form-label-bar">
+              <label for="contact-message" class="form-label">Message<span class="form-req">*</span></label>
+              <span id="message-counter" class="form-counter">0 / 500</span>
+            </div>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="form-textarea"
+              maxlength="500"
+              placeholder="Tell me about the role, team, or project..."
+              aria-describedby="err-message"
+              required
+            ></textarea>
+            <span id="err-message" class="form-error" role="alert">Please write at least 10 characters.</span>
+          </div>
+
+          <div id="form-banner-error" class="form-banner-error" role="alert"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="contact-submit" class="nb-btn nb-btn-primary">
+              Send Message &rarr;
+            </button>
+            <span class="form-hint">Delivered directly to inbox</span>
+          </div>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="contact-success" class="form-success" role="status" aria-live="polite">
+          <span class="success-badge">Message Sent</span>
+          <h3 id="success-heading" class="success-title" tabindex="-1">Thanks for reaching out.</h3>
+          <pre id="success-summary" class="success-summary"></pre>
+          <div>
+            <button type="button" id="success-reset" class="nb-btn nb-btn-secondary">
+              Send Another Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-direct-bar" data-reveal style="--delay: 130ms;">
+      <a href="mailto:umar@example.com" data-email-link data-email-text class="contact-direct-link">umar@example.com</a>
+      <button
+        type="button"
+        class="contact-inline-copy"
+        data-copy-email="umar@example.com"
+        data-default-label="Copy"
+        aria-label="Copy email address"
+      >
+        Copy
+      </button>
+      <span class="contact-direct-sep" aria-hidden="true">/</span>
+      <a href="https://github.com/umar" data-github-link target="_blank" rel="noopener noreferrer" class="contact-direct-link">GitHub &#8599;</a>
+      <span class="contact-direct-sep" aria-hidden="true">/</span>
+      <a href="https://www.linkedin.com/in/umer-%E2%80%8E-0b61b7292/" data-linkedin-link target="_blank" rel="noopener noreferrer" class="contact-direct-link">LinkedIn &#8599;</a>
+    </div>
+  </div>
+</section>

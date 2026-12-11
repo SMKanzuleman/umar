@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umar &mdash; Full-Stack Developer (MERN &middot; PERN &middot; ASP.NET &middot; Next.js)</title>
+  <meta name="description"
+    content="Umar is a Full-Stack Developer building end-to-end web applications with MERN, PERN, Next.js, and ASP.NET Core. Open to junior developer and internship roles." />
+  <meta name="theme-color" content="#FAF7F0" />
+  <!-- Replace canonical & og:image URLs with your live domain once deployed -->
+  <link rel="canonical" href="https://umar-dev.vercel.app/" />
+
+  <!-- Open Graph & Twitter Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Umar — Full-Stack Developer" />
+  <meta property="og:description"
+    content="Building end-to-end web applications with MERN, PERN, Next.js, and ASP.NET Core. Open to junior roles and internships." />
+  <meta property="og:image" content="https://umar-dev.vercel.app/umar.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Umar — Full-Stack Developer" />
+  <meta name="twitter:description"
+    content="Building end-to-end web applications with MERN, PERN, Next.js, and ASP.NET Core." />
+  <meta name="twitter:image" content="https://umar-dev.vercel.app/umar.webp" />
+
+  <!-- Inline Neo-Brutalist SVG Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='%230A0A0A'/%3E%3Crect x='2' y='2' width='52' height='52' rx='6' fill='%23FFE600' stroke='%230A0A0A' stroke-width='4'/%3E%3Ctext x='28' y='39' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='32' fill='%230A0A0A'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Trimmed Google Fonts (6 weights) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Zero-flash theme init + session-only preloader + 2.2s fail-safe -->
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      function getCookie(name) {
+        var prefix = name + '=';
+        var parts = document.cookie ? document.cookie.split('; ') : [];
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].indexOf(prefix) === 0) {
+            return decodeURIComponent(parts[i].slice(prefix.length));
+          }
+        }
+        return null;
+      }
+
+      try {
+        var consent = getCookie('umar_cookie_consent');
+        var saved = consent === 'accepted' ? getCookie('umar_theme') : null;
+        if (!saved && consent !== 'declined') {
+          saved = window.localStorage.getItem('umar_theme');
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          doc.setAttribute('data-theme', 'dark');
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#0D0D0D');
+        }
+      } catch (e) { }
+
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+
+      doc.classList.add('nb-anim');
+      var alreadyBooted = false;
+      try {
+        alreadyBooted = window.sessionStorage.getItem('umar_booted') === '1';
+      } catch (e) { }
+
+      if (alreadyBooted) {
+        doc.classList.add('hero-ready', 'skip-preloader');
+      } else {
+        doc.classList.add('is-loading');
+        window.setTimeout(function () {
+          doc.classList.remove('is-loading');
+          doc.classList.add('hero-ready');
+          var pl = document.getElementById('preloader');
+          if (pl) pl.classList.add('is-done');
+        }, 2200);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body id="top">
+  <a href="#main-content" class="skip-link">SKIP TO CONTENT</a>
+
+  <!-- Session-Only Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-box">
+      <div class="preloader-topbar">
+        <span>UMAR.DEV // LOADING</span>
+        <span id="preloader-percent" class="preloader-percent">000%</span>
+      </div>
+      <div class="preloader-body">
+        <div class="preloader-head">
+          <span class="preloader-brand">UMAR</span>
+          <span id="preloader-status" class="preloader-status">INITIALIZING...</span>
+        </div>
+        <div class="preloader-track">
+          <div id="preloader-fill" class="preloader-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Navbar -->
+  <div data-include="sections/navbar.html"></div>
+
+  <main id="main-content">
+    <!-- 2. Hero -->
+    <div data-include="sections/hero.html"></div>
+
+    <div class="page-container">
+      <!-- 3. About -->
+      <div data-include="sections/about.html"></div>
+
+      <!-- 4. Technical Stack -->
+      <div data-include="sections/stack.html"></div>
+
+      <!-- 5. Build Timeline / Projects -->
+      <div data-include="sections/projects.html"></div>
+
+      <!-- 6. Contact -->
+      <div data-include="sections/contact.html"></div>
+    </div>
+  </main>
+
+  <!-- 7. Footer -->
+  <div data-include="sections/footer.html"></div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" hidden>
+    <div class="cookie-banner-head">
+      <span class="cookie-banner-tag">COOKIES // THEME</span>
+    </div>
+    <p class="cookie-banner-text">
+      Allow a preference cookie to remember your <strong>Light</strong> or <strong>Dark</strong> theme across visits?
+    </p>
+    <div class="cookie-banner-actions">
+      <button type="button" id="cookie-accept" class="nb-btn nb-btn-primary cookie-btn">Accept</button>
+      <button type="button" id="cookie-decline" class="nb-btn nb-btn-secondary cookie-btn">Decline</button>
+    </div>
+  </div>
+
+  <div id="copy-announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Prompt &mdash; Umar Portfolio</title>
+  <meta name="description" content="Complete build prompt to recreate Umar's Neo-Brutalist portfolio website." />
+  <meta name="theme-color" content="#FAF7F0" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='%230A0A0A'/%3E%3Crect x='2' y='2' width='52' height='52' rx='6' fill='%23FFE600' stroke='%230A0A0A' stroke-width='4'/%3E%3Ctext x='28' y='39' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='32' fill='%230A0A0A'%3EU%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      function getCookie(name) {
+        var prefix = name + '=';
+        var parts = document.cookie ? document.cookie.split('; ') : [];
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].indexOf(prefix) === 0) {
+            return decodeURIComponent(parts[i].slice(prefix.length));
+          }
+        }
+        return null;
+      }
+      try {
+        var consent = getCookie('umar_cookie_consent');
+        var saved = consent === 'accepted' ? getCookie('umar_theme') : null;
+        if (!saved && consent !== 'declined') {
+          saved = window.localStorage.getItem('umar_theme');
+        }
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        if (theme === 'dark') {
+          doc.setAttribute('data-theme', 'dark');
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', '#0D0D0D');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body id="top">
+  <a href="#main-content" class="skip-link">SKIP TO CONTENT</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="nav-center" aria-label="Prompt navigation">
+        <a href="index.html" class="nav-link">&larr; Portfolio</a>
+        <span class="nav-link is-active" aria-current="page">Prompt</span>
+      </nav>
+
+      <span class="nav-dock-divider" aria-hidden="true"></span>
+
+      <div class="nav-right">
+        <button type="button" id="theme-toggle" class="nav-icon-link theme-toggle" aria-label="Toggle dark theme" title="Toggle dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-container prompt-page">
+    <div class="section-header">
+      <h1 class="section-title">Build Prompt</h1>
+      <p class="section-subtitle">Complete specification to recreate this portfolio website 100% identically.</p>
+    </div>
+
+    <article class="prompt-card">
+      <div class="prompt-toolbar">
+        <span class="prompt-file-badge">prompt.md</span>
+        <div class="prompt-copy-actions">
+          <button type="button" id="copy-prompt-text" class="nb-btn nb-btn-secondary prompt-copy-btn" data-default-label="Copy Text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="prompt-copy-label">Copy Text</span>
+          </button>
+          <button type="button" id="copy-prompt-md" class="nb-btn nb-btn-primary prompt-copy-btn" data-default-label="Copy .md">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="prompt-copy-label">Copy .md</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="prompt-rendered" class="prompt-markdown">
+        <p class="prompt-loading">Loading prompt.md...</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container footer-inner">
+      <span>Umar &mdash; Full-Stack Developer</span>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="#top">Top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copy-announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="prompt.js" defer></script>
+</body>
+
+</html>
