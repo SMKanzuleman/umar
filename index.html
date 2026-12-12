@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Umar &mdash; Full-Stack Developer (MERN &middot; PERN &middot; ASP.NET &middot; Next.js)</title>
+  <title>Ubuilds</title>
   <meta name="description"
     content="Umar is a Full-Stack Developer building end-to-end web applications with MERN, PERN, Next.js, and ASP.NET Core. Open to junior developer and internship roles." />
   <meta name="theme-color" content="#FAF7F0" />
@@ -51,16 +51,25 @@
 
       try {
         var consent = getCookie('umar_cookie_consent');
-        var saved = consent === 'accepted' ? getCookie('umar_theme') : null;
-        if (!saved && consent !== 'declined') {
-          saved = window.localStorage.getItem('umar_theme');
+        var savedMode = consent === 'accepted' ? getCookie('umar_theme') : null;
+        var savedPalette = consent === 'accepted' ? getCookie('umar_palette') : null;
+        if (consent !== 'declined') {
+          if (!savedMode) savedMode = window.localStorage.getItem('umar_theme');
+          if (!savedPalette) savedPalette = window.localStorage.getItem('umar_palette');
         }
-        var theme = saved || 'light';
-        if (theme === 'dark') {
-          doc.setAttribute('data-theme', 'dark');
-          var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', '#0D0D0D');
-        }
+        var paletteBg = {
+          classic: { light: '#FAF7F0', dark: '#0D0D0D' },
+          blueprint: { light: '#F2F6FA', dark: '#070F1C' },
+          concrete: { light: '#EFEFEF', dark: '#111111' },
+          marine: { light: '#F2F6F8', dark: '#08141A' },
+          'cobalt-acid': { light: '#F5F7FA', dark: '#081026' }
+        };
+        var mode = savedMode === 'dark' ? 'dark' : 'light';
+        var palette = paletteBg[savedPalette] ? savedPalette : 'classic';
+        if (mode === 'dark') doc.setAttribute('data-mode', 'dark');
+        if (palette !== 'classic') doc.setAttribute('data-palette', palette);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', paletteBg[palette][mode]);
       } catch (e) { }
 
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,17 +101,43 @@
 <body id="top">
   <a href="#main-content" class="skip-link">SKIP TO CONTENT</a>
 
-  <!-- Session-Only Preloader -->
+  <!-- Session-Only Preloader (Seismic Pendulum & Ratchet) -->
   <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader-box">
-      <div class="preloader-topbar">
-        <span>UMAR.DEV // LOADING</span>
-        <span id="preloader-percent" class="preloader-percent">000%</span>
+    <div class="preloader-clock-card">
+      <div class="preloader-clockwork">
+        <svg class="preloader-escapement-svg" viewBox="0 0 220 156" fill="none" aria-hidden="true">
+          <!-- Mechanical Swing Arc & Top Mount Bracket -->
+          <path d="M56 112 A 95 95 0 0 0 164 112" stroke="var(--border-dashed)" stroke-width="2"
+            stroke-dasharray="4 4" />
+          <line x1="76" y1="2" x2="144" y2="2" stroke="var(--border)" stroke-width="3" />
+          <line x1="110" y1="2" x2="110" y2="14" stroke="var(--border)" stroke-width="2.5" />
+
+          <!-- Top Toothed Escapement Gear -->
+          <g class="preloader-gear">
+            <path
+              d="M-4,-25 L4,-25 L5,-18 L12,-22 L17,-16 L12,-10 L21,-10 L23,-2 L17,2 L24,6 L21,14 L14,12 L16,20 L9,23 L4,17 L0,25 L-4,17 L-9,23 L-16,20 L-14,12 L-21,14 L-24,6 L-17,2 L-23,-2 L-21,-10 L-12,-10 L-17,-16 L-12,-22 L-5,-18 Z"
+              fill="var(--surface)" stroke="var(--border)" stroke-width="2.5" stroke-linejoin="miter" />
+            <circle cx="0" cy="0" r="8" fill="var(--accent)" stroke="var(--border)" stroke-width="2.5" />
+          </g>
+
+          <!-- Swinging Pendulum Arm & #FFE600 Bob -->
+          <g class="preloader-pendulum">
+            <line x1="110" y1="34" x2="110" y2="114" stroke="var(--border)" stroke-width="3" />
+            <rect x="94" y="114" width="32" height="32" fill="var(--shadow-color)" transform="translate(4 4)" />
+            <rect x="94" y="114" width="32" height="32" fill="var(--accent)" stroke="var(--border)"
+              stroke-width="2.5" />
+            <circle cx="110" cy="130" r="4" fill="var(--border)" />
+          </g>
+
+          <!-- Center Pivot Cap -->
+          <circle cx="110" cy="34" r="3.5" fill="var(--border)" />
+        </svg>
       </div>
-      <div class="preloader-body">
-        <div class="preloader-head">
-          <span class="preloader-brand">UMAR</span>
-          <span id="preloader-status" class="preloader-status">INITIALIZING...</span>
+
+      <div class="preloader-meter">
+        <div class="preloader-meter-meta">
+          <span class="preloader-meter-label">UMAR.DEV</span>
+          <span id="preloader-percent" class="preloader-percent">00%</span>
         </div>
         <div class="preloader-track">
           <div id="preloader-fill" class="preloader-fill"></div>
@@ -139,7 +174,7 @@
   <!-- Cookie Consent Banner -->
   <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" hidden>
     <div class="cookie-banner-head">
-      <span class="cookie-banner-tag">COOKIES // THEME</span>
+      <span class="cookie-banner-tag">COOKIES</span>
     </div>
     <p class="cookie-banner-text">
       Allow a preference cookie to remember your <strong>Light</strong> or <strong>Dark</strong> theme across visits?
@@ -147,6 +182,32 @@
     <div class="cookie-banner-actions">
       <button type="button" id="cookie-accept" class="nb-btn nb-btn-primary cookie-btn">Accept</button>
       <button type="button" id="cookie-decline" class="nb-btn nb-btn-secondary cookie-btn">Decline</button>
+    </div>
+  </div>
+
+  <!-- Prompt Password Modal -->
+  <div id="prompt-auth-modal" class="prompt-modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="prompt-modal-title" hidden>
+    <div class="prompt-modal">
+      <div class="prompt-modal-head">
+        <span class="cookie-banner-tag">RESTRICTED // PROMPT</span>
+        <button type="button" id="prompt-modal-close" class="prompt-modal-close"
+          aria-label="Close password dialog">&times;</button>
+      </div>
+      <h2 id="prompt-modal-title" class="prompt-modal-title">Enter Secret Password</h2>
+      <p class="prompt-modal-desc">Enter the secret password to access the build prompt page.</p>
+      <form id="prompt-auth-form" class="prompt-auth-form" novalidate>
+        <div class="form-field" id="prompt-auth-field">
+          <label for="prompt-password-input" class="form-label">Password</label>
+          <input id="prompt-password-input" type="password" inputmode="numeric" autocomplete="off" class="form-input"
+            placeholder="Enter password" aria-describedby="prompt-auth-error" required />
+          <span id="prompt-auth-error" class="form-error" role="alert">Incorrect secret password.</span>
+        </div>
+        <div class="prompt-modal-actions">
+          <button type="button" id="prompt-modal-cancel" class="nb-btn nb-btn-secondary">Cancel</button>
+          <button type="submit" class="nb-btn nb-btn-primary">Unlock &rarr;</button>
+        </div>
+      </form>
     </div>
   </div>
 

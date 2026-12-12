@@ -3,7 +3,7 @@
      CENTRALIZED PROFILE CONFIG (EDIT ONCE)
   ========================================== */
   var SITE_CONFIG = {
-    email: 'umar@example.com', // Replace with your real email address
+    email: 'umarsaith02@gmail.com', // Replace with your real email address
     github: 'https://github.com/umar', // Replace with your real GitHub URL
     linkedin: 'https://www.linkedin.com/in/umer-%E2%80%8E-0b61b7292/',
     resumeUrl: 'https://drive.google.com/file/d/1nCW730J0juIX9MiNbRnl-KzfY89dXq5N/view?usp=drive_link',
@@ -106,43 +106,122 @@
       document.cookie = name + '=; max-age=0; path=/; SameSite=Lax';
     }
 
+    var PALETTE_BG = {
+      classic: { light: '#FAF7F0', dark: '#0D0D0D' },
+      blueprint: { light: '#F2F6FA', dark: '#070F1C' },
+      concrete: { light: '#EFEFEF', dark: '#111111' },
+      marine: { light: '#F2F6F8', dark: '#08141A' },
+      'cobalt-acid': { light: '#F5F7FA', dark: '#081026' }
+    };
+
     var themeToggle = document.getElementById('theme-toggle');
+    var paletteDropdown = document.getElementById('palette-dropdown');
+    var paletteToggle = document.getElementById('palette-toggle');
+    var paletteMenu = document.getElementById('palette-menu');
+    var paletteOptions = document.querySelectorAll('[data-palette-value]');
     var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-    function getCurrentTheme() {
-      return docEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    function getCurrentMode() {
+      return docEl.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
     }
 
-    function applyTheme(theme) {
-      var isDark = theme === 'dark';
+    function getCurrentPalette() {
+      var p = docEl.getAttribute('data-palette');
+      return PALETTE_BG[p] ? p : 'classic';
+    }
+
+    function updateThemeMeta() {
+      if (!themeColorMeta) return;
+      themeColorMeta.setAttribute('content', PALETTE_BG[getCurrentPalette()][getCurrentMode()]);
+    }
+
+    function syncPaletteMenuUI(activePalette) {
+      paletteOptions.forEach(function (opt) {
+        var isMatch = opt.getAttribute('data-palette-value') === activePalette;
+        opt.classList.toggle('is-active', isMatch);
+        opt.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+      });
+    }
+
+    function applyMode(mode) {
+      var isDark = mode === 'dark';
       if (isDark) {
-        docEl.setAttribute('data-theme', 'dark');
+        docEl.setAttribute('data-mode', 'dark');
       } else {
-        docEl.removeAttribute('data-theme');
+        docEl.removeAttribute('data-mode');
       }
-      if (themeColorMeta) {
-        themeColorMeta.setAttribute('content', isDark ? '#0D0D0D' : '#FAF7F0');
-      }
+      updateThemeMeta();
       if (themeToggle) {
         themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-        themeToggle.setAttribute('title', isDark ? 'Light theme' : 'Dark theme');
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggle.setAttribute('title', isDark ? 'Light mode' : 'Dark mode');
       }
       if (getCookie('umar_cookie_consent') === 'accepted') {
-        setCookie('umar_theme', theme, 365);
+        setCookie('umar_theme', mode, 365);
         try {
-          window.localStorage.setItem('umar_theme', theme);
-        } catch (e) {}
+          window.localStorage.setItem('umar_theme', mode);
+        } catch (e) { }
+      }
+    }
+
+    function applyPalette(palette) {
+      var next = PALETTE_BG[palette] ? palette : 'classic';
+      if (next === 'classic') {
+        docEl.removeAttribute('data-palette');
+      } else {
+        docEl.setAttribute('data-palette', next);
+      }
+      updateThemeMeta();
+      syncPaletteMenuUI(next);
+      if (getCookie('umar_cookie_consent') === 'accepted') {
+        setCookie('umar_palette', next, 365);
+        try {
+          window.localStorage.setItem('umar_palette', next);
+        } catch (e) { }
       }
     }
 
     if (themeToggle) {
-      var initialDark = docEl.getAttribute('data-theme') === 'dark';
+      var initialDark = getCurrentMode() === 'dark';
       themeToggle.setAttribute('aria-pressed', initialDark ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', initialDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('aria-label', initialDark ? 'Switch to light mode' : 'Switch to dark mode');
       themeToggle.addEventListener('click', function () {
-        var nextTheme = getCurrentTheme() === 'dark' ? 'light' : 'dark';
-        applyTheme(nextTheme);
+        applyMode(getCurrentMode() === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    function setPaletteMenuOpen(isOpen) {
+      if (!paletteMenu || !paletteToggle) return;
+      paletteMenu.hidden = !isOpen;
+      paletteToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    syncPaletteMenuUI(getCurrentPalette());
+
+    if (paletteToggle && paletteMenu) {
+      paletteToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setPaletteMenuOpen(paletteMenu.hidden);
+      });
+
+      paletteOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          applyPalette(opt.getAttribute('data-palette-value'));
+          setPaletteMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (paletteDropdown && !paletteDropdown.contains(e.target)) {
+          setPaletteMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !paletteMenu.hidden) {
+          setPaletteMenuOpen(false);
+          paletteToggle.focus();
+        }
       });
     }
 
@@ -156,7 +235,7 @@
       var hasDeclined = false;
       try {
         hasDeclined = window.sessionStorage.getItem('umar_cookie_declined') === '1';
-      } catch (e) {}
+      } catch (e) { }
 
       if (!hasConsent && !hasDeclined) {
         cookieBanner.hidden = false;
@@ -164,13 +243,16 @@
 
       if (cookieAccept) {
         cookieAccept.addEventListener('click', function () {
-          var currentTheme = getCurrentTheme();
+          var currentMode = getCurrentMode();
+          var currentPalette = getCurrentPalette();
           setCookie('umar_cookie_consent', 'accepted', 365);
-          setCookie('umar_theme', currentTheme, 365);
+          setCookie('umar_theme', currentMode, 365);
+          setCookie('umar_palette', currentPalette, 365);
           try {
-            window.localStorage.setItem('umar_theme', currentTheme);
+            window.localStorage.setItem('umar_theme', currentMode);
+            window.localStorage.setItem('umar_palette', currentPalette);
             window.sessionStorage.removeItem('umar_cookie_declined');
-          } catch (e) {}
+          } catch (e) { }
           cookieBanner.hidden = true;
         });
       }
@@ -179,10 +261,12 @@
         cookieDecline.addEventListener('click', function () {
           deleteCookie('umar_cookie_consent');
           deleteCookie('umar_theme');
+          deleteCookie('umar_palette');
           try {
             window.localStorage.removeItem('umar_theme');
+            window.localStorage.removeItem('umar_palette');
             window.sessionStorage.setItem('umar_cookie_declined', '1');
-          } catch (e) {}
+          } catch (e) { }
           cookieBanner.hidden = true;
         });
       }
@@ -194,14 +278,13 @@
     var preloader = document.getElementById('preloader');
     var preloaderFill = document.getElementById('preloader-fill');
     var preloaderPercent = document.getElementById('preloader-percent');
-    var preloaderStatus = document.getElementById('preloader-status');
 
     function finishLoading() {
       docEl.classList.remove('is-loading');
       if (preloader) preloader.classList.add('is-done');
       try {
         window.sessionStorage.setItem('umar_booted', '1');
-      } catch (e) {}
+      } catch (e) { }
       window.setTimeout(function () {
         docEl.classList.add('hero-ready');
       }, 80);
@@ -211,7 +294,7 @@
       docEl.classList.remove('is-loading');
       docEl.classList.add('hero-ready');
     } else {
-      var duration = 700;
+      var duration = 900;
       var startTime = null;
 
       function stepLoader(timestamp) {
@@ -221,21 +304,13 @@
         var eased = 1 - Math.pow(1 - raw, 3);
         var pct = Math.round(eased * 100);
 
-        preloaderFill.style.width = pct + '%';
-        preloaderPercent.textContent = String(pct).padStart(3, '0') + '%';
-
-        if (pct < 45) {
-          preloaderStatus.textContent = 'INITIALIZING...';
-        } else if (pct < 90) {
-          preloaderStatus.textContent = 'LOADING STACK...';
-        } else {
-          preloaderStatus.textContent = 'READY.';
-        }
+        if (preloaderFill) preloaderFill.style.width = pct + '%';
+        if (preloaderPercent) preloaderPercent.textContent = String(pct).padStart(2, '0') + '%';
 
         if (raw < 1) {
           window.requestAnimationFrame(stepLoader);
         } else {
-          window.setTimeout(finishLoading, 120);
+          window.setTimeout(finishLoading, 140);
         }
       }
 
@@ -565,6 +640,82 @@
           fields[0].input.focus();
         });
       }
+    }
+
+    /* ==========================================
+       7. PROMPT PAGE PASSWORD GATE (711)
+    ========================================== */
+    var promptLinks = document.querySelectorAll('[data-prompt-link]');
+    var promptModal = document.getElementById('prompt-auth-modal');
+    var promptForm = document.getElementById('prompt-auth-form');
+    var promptField = document.getElementById('prompt-auth-field');
+    var promptInput = document.getElementById('prompt-password-input');
+    var promptClose = document.getElementById('prompt-modal-close');
+    var promptCancel = document.getElementById('prompt-modal-cancel');
+
+    function closePromptModal() {
+      if (!promptModal) return;
+      promptModal.hidden = true;
+      if (promptField) promptField.classList.remove('is-invalid');
+      if (promptInput) promptInput.value = '';
+    }
+
+    function openPromptModal() {
+      if (!promptModal) return;
+      if (promptField) promptField.classList.remove('is-invalid');
+      if (promptInput) promptInput.value = '';
+      promptModal.hidden = false;
+      if (promptInput) promptInput.focus();
+    }
+
+    promptLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var unlocked = false;
+        try {
+          unlocked = window.sessionStorage.getItem('umar_prompt_unlocked') === '1';
+        } catch (err) { }
+        if (unlocked) return;
+
+        e.preventDefault();
+        openPromptModal();
+      });
+    });
+
+    if (promptInput && promptField) {
+      promptInput.addEventListener('input', function () {
+        promptField.classList.remove('is-invalid');
+      });
+    }
+
+    if (promptClose) promptClose.addEventListener('click', closePromptModal);
+    if (promptCancel) promptCancel.addEventListener('click', closePromptModal);
+
+    if (promptModal) {
+      promptModal.addEventListener('click', function (e) {
+        if (e.target === promptModal) closePromptModal();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && promptModal && !promptModal.hidden) {
+        closePromptModal();
+      }
+    });
+
+    if (promptForm && promptInput) {
+      promptForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (promptInput.value.trim() === '711') {
+          try {
+            window.sessionStorage.setItem('umar_prompt_unlocked', '1');
+          } catch (err) { }
+          window.location.href = 'prompt.html';
+        } else {
+          if (promptField) promptField.classList.add('is-invalid');
+          promptInput.focus();
+          promptInput.select();
+        }
+      });
     }
   }
 

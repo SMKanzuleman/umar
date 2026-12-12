@@ -1,6 +1,18 @@
 (function () {
   var docEl = document.documentElement;
+  var PALETTE_BG = {
+    classic: { light: '#FAF7F0', dark: '#0D0D0D' },
+    blueprint: { light: '#F2F6FA', dark: '#070F1C' },
+    concrete: { light: '#EFEFEF', dark: '#111111' },
+    marine: { light: '#F2F6F8', dark: '#08141A' },
+    'cobalt-acid': { light: '#F5F7FA', dark: '#081026' }
+  };
+
   var themeToggle = document.getElementById('theme-toggle');
+  var paletteDropdown = document.getElementById('palette-dropdown');
+  var paletteToggle = document.getElementById('palette-toggle');
+  var paletteMenu = document.getElementById('palette-menu');
+  var paletteOptions = document.querySelectorAll('[data-palette-value]');
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   function getCookie(name) {
@@ -19,36 +31,107 @@
     document.cookie = name + '=' + encodeURIComponent(value) + '; max-age=' + maxAge + '; path=/; SameSite=Lax';
   }
 
-  function applyTheme(theme) {
-    var isDark = theme === 'dark';
+  function getCurrentMode() {
+    return docEl.getAttribute('data-mode') === 'dark' ? 'dark' : 'light';
+  }
+
+  function getCurrentPalette() {
+    var p = docEl.getAttribute('data-palette');
+    return PALETTE_BG[p] ? p : 'classic';
+  }
+
+  function updateThemeMeta() {
+    if (!themeColorMeta) return;
+    themeColorMeta.setAttribute('content', PALETTE_BG[getCurrentPalette()][getCurrentMode()]);
+  }
+
+  function syncPaletteMenuUI(activePalette) {
+    paletteOptions.forEach(function (opt) {
+      var isMatch = opt.getAttribute('data-palette-value') === activePalette;
+      opt.classList.toggle('is-active', isMatch);
+      opt.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+    });
+  }
+
+  function applyMode(mode) {
+    var isDark = mode === 'dark';
     if (isDark) {
-      docEl.setAttribute('data-theme', 'dark');
+      docEl.setAttribute('data-mode', 'dark');
     } else {
-      docEl.removeAttribute('data-theme');
+      docEl.removeAttribute('data-mode');
     }
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#0D0D0D' : '#FAF7F0');
-    }
+    updateThemeMeta();
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-      themeToggle.setAttribute('title', isDark ? 'Light theme' : 'Dark theme');
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('title', isDark ? 'Light mode' : 'Dark mode');
     }
     if (getCookie('umar_cookie_consent') === 'accepted') {
-      setCookie('umar_theme', theme, 365);
+      setCookie('umar_theme', mode, 365);
       try {
-        window.localStorage.setItem('umar_theme', theme);
+        window.localStorage.setItem('umar_theme', mode);
+      } catch (e) {}
+    }
+  }
+
+  function applyPalette(palette) {
+    var next = PALETTE_BG[palette] ? palette : 'classic';
+    if (next === 'classic') {
+      docEl.removeAttribute('data-palette');
+    } else {
+      docEl.setAttribute('data-palette', next);
+    }
+    updateThemeMeta();
+    syncPaletteMenuUI(next);
+    if (getCookie('umar_cookie_consent') === 'accepted') {
+      setCookie('umar_palette', next, 365);
+      try {
+        window.localStorage.setItem('umar_palette', next);
       } catch (e) {}
     }
   }
 
   if (themeToggle) {
-    var initialDark = docEl.getAttribute('data-theme') === 'dark';
+    var initialDark = getCurrentMode() === 'dark';
     themeToggle.setAttribute('aria-pressed', initialDark ? 'true' : 'false');
-    themeToggle.setAttribute('aria-label', initialDark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeToggle.setAttribute('aria-label', initialDark ? 'Switch to light mode' : 'Switch to dark mode');
     themeToggle.addEventListener('click', function () {
-      var nextTheme = docEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
+      applyMode(getCurrentMode() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  function setPaletteMenuOpen(isOpen) {
+    if (!paletteMenu || !paletteToggle) return;
+    paletteMenu.hidden = !isOpen;
+    paletteToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  syncPaletteMenuUI(getCurrentPalette());
+
+  if (paletteToggle && paletteMenu) {
+    paletteToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setPaletteMenuOpen(paletteMenu.hidden);
+    });
+
+    paletteOptions.forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        applyPalette(opt.getAttribute('data-palette-value'));
+        setPaletteMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (paletteDropdown && !paletteDropdown.contains(e.target)) {
+        setPaletteMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !paletteMenu.hidden) {
+        setPaletteMenuOpen(false);
+        paletteToggle.focus();
+      }
     });
   }
 
@@ -156,11 +239,75 @@
     return html.join('\n');
   }
 
+  var promptCard = document.getElementById('prompt-card');
+  var promptLock = document.getElementById('prompt-lock');
+  var lockForm = document.getElementById('prompt-lock-form');
+  var lockField = document.getElementById('prompt-lock-field');
+  var lockInput = document.getElementById('prompt-lock-input');
   var renderedEl = document.getElementById('prompt-rendered');
   var copyTextBtn = document.getElementById('copy-prompt-text');
   var copyMdBtn = document.getElementById('copy-prompt-md');
   var announcement = document.getElementById('copy-announcement');
   var rawMarkdown = '';
+
+  function loadPromptMarkdown() {
+    fetch('prompt.md')
+      .then(function (res) {
+        if (!res.ok) throw new Error('Failed to load prompt.md');
+        return res.text();
+      })
+      .then(function (md) {
+        rawMarkdown = md;
+        if (renderedEl) {
+          renderedEl.innerHTML = renderMarkdown(md);
+        }
+      })
+      .catch(function () {
+        if (renderedEl) {
+          renderedEl.innerHTML = '<p>Could not load <code>prompt.md</code>. Open this folder with a local server (e.g. VS Code Live Server or <code>npx serve</code>).</p>';
+        }
+      });
+  }
+
+  function unlockPromptPage() {
+    if (promptLock) promptLock.hidden = true;
+    if (promptCard) promptCard.hidden = false;
+    loadPromptMarkdown();
+  }
+
+  var isUnlocked = false;
+  try {
+    isUnlocked = window.sessionStorage.getItem('umar_prompt_unlocked') === '1';
+  } catch (e) {}
+
+  if (isUnlocked) {
+    unlockPromptPage();
+  } else {
+    if (promptLock) promptLock.hidden = false;
+    if (lockInput) lockInput.focus();
+  }
+
+  if (lockInput && lockField) {
+    lockInput.addEventListener('input', function () {
+      lockField.classList.remove('is-invalid');
+    });
+  }
+
+  if (lockForm && lockInput) {
+    lockForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (lockInput.value.trim() === '711') {
+        try {
+          window.sessionStorage.setItem('umar_prompt_unlocked', '1');
+        } catch (err) {}
+        unlockPromptPage();
+      } else {
+        if (lockField) lockField.classList.add('is-invalid');
+        lockInput.focus();
+        lockInput.select();
+      }
+    });
+  }
 
   function copyFallback(text) {
     var textarea = document.createElement('textarea');
@@ -209,23 +356,6 @@
       setCopiedState(btn, msg);
     }
   }
-
-  fetch('prompt.md')
-    .then(function (res) {
-      if (!res.ok) throw new Error('Failed to load prompt.md');
-      return res.text();
-    })
-    .then(function (md) {
-      rawMarkdown = md;
-      if (renderedEl) {
-        renderedEl.innerHTML = renderMarkdown(md);
-      }
-    })
-    .catch(function () {
-      if (renderedEl) {
-        renderedEl.innerHTML = '<p>Could not load <code>prompt.md</code>. Open this folder with a local server (e.g. VS Code Live Server or <code>npx serve</code>).</p>';
-      }
-    });
 
   if (copyTextBtn) {
     copyTextBtn.addEventListener('click', function () {
