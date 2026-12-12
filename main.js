@@ -304,7 +304,7 @@
         var eased = 1 - Math.pow(1 - raw, 3);
         var pct = Math.round(eased * 100);
 
-        if (preloaderFill) preloaderFill.style.width = pct + '%';
+        if (preloaderFill) preloaderFill.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
         if (preloaderPercent) preloaderPercent.textContent = String(pct).padStart(2, '0') + '%';
 
         if (raw < 1) {
@@ -330,7 +330,7 @@
       if (progressBar) {
         var maxScroll = docEl.scrollHeight - window.innerHeight;
         var progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
-        progressBar.style.width = (progress * 100).toFixed(2) + '%';
+        progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
       }
       if (navTopBtn) {
         var showTop = scrollTop > 240;
