@@ -697,6 +697,7 @@ html[data-mode="dark"] .theme-toggle .icon-moon {
   width: 16px;
   height: 16px;
   display: block;
+  flex-shrink: 0;
 }
 
 /* ========================================
@@ -1890,12 +1891,13 @@ html.nb-anim [data-reveal].is-visible {
   }
 
   .site-header {
-    padding: 12px 10px 0;
+    padding: 10px 8px 0;
   }
 
   .header-inner {
-    padding: 4px 8px 6px;
+    padding: 4px 10px 6px;
     gap: 4px;
+    max-width: calc(100vw - 16px);
   }
 
   .nav-center {
@@ -1903,8 +1905,8 @@ html.nb-anim [data-reveal].is-visible {
   }
 
   .nav-link {
-    padding: 6px 8px;
-    font-size: 0.75rem;
+    padding: 5px 6px;
+    font-size: 0.72rem;
   }
 
   .nav-dock-divider {
@@ -1912,26 +1914,36 @@ html.nb-anim [data-reveal].is-visible {
   }
 
   .nav-right {
-    gap: 1px;
+    gap: 2px;
   }
 
   .nav-icon-link {
-    width: 34px;
-    height: 34px;
+    width: 28px;
+    height: 28px;
   }
 
   .palette-toggle {
     width: auto;
-    padding: 0 6px;
+    padding: 0 5px;
+    gap: 2px;
+  }
+
+  .palette-toggle .theme-caret {
+    width: 10px;
+    height: 10px;
   }
 
   .nav-top-btn {
     margin-right: -4px;
   }
 
+  .nav-top-btn.is-shown {
+    width: 28px;
+  }
+
   .nav-icon-link svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }
 
   .hero {
@@ -2080,15 +2092,34 @@ html.nb-anim [data-reveal].is-visible {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 390px) {
+  .header-inner {
+    padding: 4px 8px 6px;
+    gap: 3px;
+  }
+
   .nav-link {
-    padding: 6px 6px;
-    font-size: 0.7rem;
+    padding: 5px 4.5px;
+    font-size: 0.6875rem;
   }
 
   .nav-icon-link {
-    width: 30px;
-    height: 30px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .nav-icon-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .palette-toggle {
+    width: auto;
+    padding: 0 4px;
+  }
+
+  .nav-top-btn.is-shown {
+    width: 25px;
   }
 }
 
